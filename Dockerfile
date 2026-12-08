@@ -1,7 +1,7 @@
 #
 # Icecast with AzuraCast customizations build step
 #
-FROM ghcr.io/azuracast/icecast-ac:2025-12-29-alpine AS icecast
+FROM ghcr.io/azuracast/icecast-ac:2026-11-30-alpine AS icecast
 
 #
 # Supercronic
