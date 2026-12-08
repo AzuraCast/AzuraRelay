@@ -56,10 +56,10 @@ class NowPlayingCommand extends Command
             $relay = AdminRelayDto::fromArray($relayRaw);
 
             $localUri = (new Uri('http://localhost'))
-                ->withPort($relay->getPort())
-                ->withUserInfo('admin:' . $relay->getAdminPassword());
+                ->withPort($relay->getPort());
 
             $npAdapter = $this->adapterFactory->getIcecastAdapter($localUri);
+            $npAdapter->setAdminPassword($relay->getAdminPassword());
 
             foreach ($relay->getMounts() as $mount) {
                 $np_mount = $npAdapter->getNowPlaying($mount->getPath(), true);
