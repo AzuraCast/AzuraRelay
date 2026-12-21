@@ -14,13 +14,14 @@ RUN go install github.com/aptible/supercronic@latest
 #
 # Main Image
 #
-FROM php:8.5.14-cli-alpine3.24 AS base
+FROM php:8.6.1-cli-alpine3.24 AS base
 
 ENV TZ=UTC
 
-COPY --from=mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
+# Add PHP extension installer tool
+ADD --chmod=0755 https://github.com/mlocati/install-php-extensions/releases/latest/download/install-php-extensions /usr/local/bin/
 
-RUN install-php-extensions @composer gd curl xml zip mbstring
+RUN install-php-extensions --install-composer gd curl xml zip mbstring
 
 RUN apk add --no-cache zip git curl bash supervisor nginx su-exec \
     libxml2 libxslt libvorbis
